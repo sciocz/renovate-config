@@ -112,6 +112,23 @@
       "addLabels": [
         "deps:pinDigest"
       ]
+    },
+    {
+      "description": "Hold the PostgreSQL image at 18 where production runs Cloud SQL for PostgreSQL 18, so local and CI databases match production; see README.",
+      "matchRepositories": [
+        "sciocz/ai-licence",
+        "sciocz/jakouskolu",
+        "sciocz/kurzy",
+        "sciocz/penize",
+        "sciocz/setkavani"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/^(docker\\.io/)?(library/)?postgres$/"
+      ],
+      "allowedVersions": "/^18([.-]|$)/"
     }
   ]
 }
