@@ -66,8 +66,8 @@
       ],
       "matchPackageNames": [
         "/^[^/]+[.:][^/]*\\//",
-        "!/^(index\\.|registry-1\\.)?docker\\.io(:443)?\\//",
-        "!/^mcr\\.microsoft\\.com(:443)?\\/playwright(\\/|$)/"
+        "!/^(index\\.|registry-1\\.)?docker\\.io(:443)?\\//i",
+        "!/^mcr\\.microsoft\\.com(:443)?\\/playwright(\\/|$)/i"
       ],
       "minimumReleaseAge": null
     },
