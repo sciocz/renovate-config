@@ -60,16 +60,16 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "Registries other than Docker Hub (ghcr.io, gcr.io, mcr.microsoft.com and others) publish no release dates, so the release delay would hold their images' version updates forever. Those images update without it; Docker Hub images still wait. Playwright's images stay held: their tag follows the Playwright package, which keeps the delay, as does uv's exclude-newer that locks it.",
+      "description": "Registries other than Docker Hub (ghcr.io, gcr.io, mcr.microsoft.com and others) publish no release dates, so the release delay would hold their images' version updates forever; they update without it, like digest refreshes. Docker Hub images still wait. Playwright's images stay held: their tag follows the Playwright package, which keeps the delay, as does uv's exclude-newer that locks it.",
       "matchDatasources": [
         "docker"
       ],
       "matchPackageNames": [
         "/^[^/]+[.:][^/]*\\//",
-        "!/^(index\\.|registry-1\\.)?docker\\.io\\//",
-        "!/^mcr\\.microsoft\\.com\\/playwright(\\/|$)/"
+        "!/^(index\\.|registry-1\\.)?docker\\.io(:443)?\\//",
+        "!/^mcr\\.microsoft\\.com(:443)?\\/playwright(\\/|$)/"
       ],
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
+      "minimumReleaseAge": null
     },
     {
       "description": "Expose major updates to the operations agent without replacing repository labels.",
