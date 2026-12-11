@@ -60,6 +60,30 @@
       "minimumReleaseAge": null
     },
     {
+      "description": "Registries other than Docker Hub (ghcr.io, gcr.io, mcr.microsoft.com and others) publish no release dates, so the release delay would hold their images' version updates forever. Those images update without it; Docker Hub images still wait.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/^[^/]+[.:][^/]*\\//",
+        "!/^(index\\.|registry-1\\.)?docker\\.io\\//"
+      ],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "uv and Playwright ship both as such an image and as a package with release dates, and repositories run both at one version: neither waits the release delay, so the image and the package move on the same day.",
+      "matchPackageNames": [
+        "ghcr.io/astral-sh/uv",
+        "astral-sh/uv",
+        "uv",
+        "/^mcr\\.microsoft\\.com\\/playwright(\\/|$)/",
+        "playwright",
+        "playwright-core",
+        "@playwright/test"
+      ],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Expose major updates to the operations agent without replacing repository labels.",
       "matchUpdateTypes": [
         "major"
